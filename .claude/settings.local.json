@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(Get-ChildItem -Force -Recurse)",
+      "Bash(Select-Object FullName)"
+    ]
+  }
+}

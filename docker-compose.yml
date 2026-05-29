@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: vicem-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: vicem_user
+      POSTGRES_PASSWORD: vicem_password
+      POSTGRES_DB: vicem_vms
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - vicem-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: vicem-redis
+    restart: always
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis-data:/data
+    networks:
+      - vicem-network
+
+volumes:
+  postgres-data:
+  redis-data:
+
+networks:
+  vicem-network:
+    driver: bridge
